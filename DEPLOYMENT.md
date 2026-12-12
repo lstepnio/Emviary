@@ -380,3 +380,7 @@ SQLite migration adds the refill queue, history visibility, artwork exclusions a
 Renderer 15 supports a separate event-art manifest/assets in `/data/event-art`; these files must be restored with the database. Backups now retain every visible history image’s frame bytes and preview. US holiday and meteorological-season presets import without duplicating existing entries and start disabled for curation. Event images are owner-only before rendering and do not enter normal bird selection.
 
 Battery history persists one sample per frame per 15-minute bucket, with one-year retention. Only known battery-powered discharge samples qualify for conservative predictions. `/manage/battery` and dashboard warnings provide web-only alerts. The firmware sends millivolts and charging/USB flags without Wi-Fi secrets. Firmware v0.6.0 CI uses supported IDF 6; host tests passed, and physical battery endurance remains to be measured. The first prior/next firmware v0.5.0 passed the user’s physical white-button check.
+
+### Compose probe verification
+
+The example runs isolated Python every 30 seconds and expects HTTP 200 from GET /healthz on loopback within a two-second socket timeout. Check the active container's health history after a rollout. Test a missing path separately and expect a nonzero exit. Restore the previous healthcheck block and recreate only the application if the new check fails.

@@ -1,5 +1,11 @@
 # Current handoff
 
+## December 11, 2026 · Health probe
+
+Verified the Compose probe against the running image with successful and missing paths. Recreated only the application after backup and confirmed healthy status with the same image. This deployment changed no firmware or rendering code. Physical display behavior was outside the test.
+
+## Previous handoff
+
 Updated November 24, 2026 after [PR #36](https://github.com/lstepnio/Emviary/pull/36)
 and the verified production rollout. Recheck runtime and device reports before operations.
 
