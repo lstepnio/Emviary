@@ -1,55 +1,47 @@
 # Emviary
 
-Emviary is an e-paper picture frame built as a gift. It shows Colorado birds,
-wildlife, and artwork for special occasions on a reTerminal E1002.
+I built Emviary as a gift. I wanted to bring a little of Colorado indoors,
+so I made a picture frame that takes its cues from the birds people are
+seeing nearby.
 
-![The finished Emviary frame](src/emviary/showcase_assets/08-dark-studio.webp)
+My favorite part is what happens when you pull the battery. The birds stay
+right where they are.
 
-[Website](https://emviary.majjix.com/) · [User guide](https://emviary.majjix.com/guide) ·
-[Owner management](https://emviary.majjix.com/manage) ·
-[Frame gallery](docs/FRAME_GALLERY.md) ·
+![Emviary showing Colorado bird art in a wooden frame](src/emviary/showcase_assets/08-dark-studio.webp)
+
+[See the latest picture](https://emviary.majjix.com/) · [Frame gallery](docs/FRAME_GALLERY.md) ·
+[User guide](https://emviary.majjix.com/guide) · [Manage a frame](https://emviary.majjix.com/manage) ·
 [Firmware](https://github.com/lstepnio/Emviary-firmware)
 
-The homepage shows the last picture sent to the frame selected for sharing.
-It can include family artwork and personalized Special Days. The product
-gallery uses AI-assisted renderings based on photos of the finished frame.
-
-## Battery life
-
-Early measurements suggest **more than a year between charges**.
-The picture stays visible when the battery runs out. With power, the frame can
-keep cycling through saved pictures even if Wi-Fi drops.
-[Battery results and how we estimated them](docs/BATTERY_RESULTS.md)
+The website shows the last picture sent to the frame selected for sharing.
+It can include family artwork and personalized Special Days. The gallery
+uses AI-assisted renderings based on photos of the finished frame.
 
 ## How it works
 
-A small Python service picks the artwork, adds local weather when available,
-and prepares the picture before the frame wakes. The frame downloads it,
-refreshes the screen, and goes back to sleep.
+A Python service uses regional bird reports to help pick an illustration,
+adds local weather when available, and gets the picture ready before the
+frame wakes up. The reTerminal E1002 downloads the image, refreshes its
+color e-paper display, and goes back to sleep.
 
-Regional bird reports help choose what appears. The collection includes
-historical illustrations, original birds and wildlife, and pet portraits.
-The frame runs without an AI service or subscription.
+The collection also includes wildlife, pet portraits, and artwork for
+special occasions. The frame runs without an AI service or subscription.
 
-## Build effort and AI usage
+## Battery life
 
-Emviary went from the October 7 design decision to the November 26, 2026 rollout
-in **seven weeks**. Local logs recorded **46 hours of Codex activity across 21
-days** and **298 saved image outputs**, including drafts and variations. The
-build also involved hands-on assembly and testing, for which there is no complete
-time record. [Project timeline](DEPLOYMENT.md#archived-october-7-deployment-specification)
+E-paper holds the picture without power. With a charge, the frame can even
+rotate through saved pictures when Wi-Fi is down. Early measurements suggest
+**more than a year between charges**.
+[How we estimated battery life](docs/BATTERY_RESULTS.md)
 
-The recorded AI usage is worth **about $325** at published rates, with an estimated
-range of **$300–$355**. That includes about $285 for Codex model usage and $15–$70
-for image generation and edits. Actual charges depend on subscription coverage
-and any additional credits.
-[OpenAI rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)
+## Opening the gift
 
-A comparable build **without AI**, starting with the same hardware and
-open-source firmware, is estimated at **1,100–1,950 person-hours** or **4–6 months
-for a small team**. At assumed U.S. contractor rates of $100–$145 per hour, that
-works out to roughly **$110,000–$280,000 in labor** for firmware, web and backend
-development, device testing, and comparable custom artwork.
+I wanted the first picture to work right out of the wrapping paper.
+The frame saves the welcome message and the first picture ahead of time.
+Once it's ready to wrap, the welcome stays put through updates and charging.
+Flip the switch and the picture appears, even without Wi-Fi.
+
+[Prepare a frame as a gift](#set-up-a-gift) · [Build and run locally](#local-development)
 
 ## Everyday controls
 
@@ -60,10 +52,6 @@ development, device testing, and comparable custom artwork.
 | Hold left white for 5 seconds | Show the frame’s status. |
 | Press green | Wake the frame for Wi-Fi and local controls, or leave the status screen. On USB power, it also checks for new pictures. |
 | Plug in USB-C | Power and charge the frame. |
-
-**Opening the gift.** Once the frame is ready to wrap, the welcome stays put
-through scheduled updates and charging. Flip the power switch on to reveal the
-first picture, even without Wi-Fi.
 
 **Changing pictures.** On battery, tap right white to go forward. Press once
 and give the screen about 30 seconds to finish. Flashing during a refresh is normal.
@@ -140,6 +128,31 @@ npm run build --prefix web-recovery
 See [deployment](DEPLOYMENT.md) for release and backup steps, the
 [project structure](PROJECT_STRUCTURE.md) for where things live, and the
 [research index](research/README.md) for design notes and test results.
+
+## Build effort and AI usage
+
+<details>
+<summary>Seven weeks from design to rollout, including a breakdown of time and cost estimates</summary>
+
+Emviary went from the October 7 design decision to the November 26, 2026 rollout
+in **seven weeks**. Local logs recorded **46 hours of Codex activity across 21
+days** and **298 saved image outputs**, including drafts and variations. The
+build also involved hands-on assembly and testing, for which there is no complete
+time record. [Project timeline](DEPLOYMENT.md#archived-october-7-deployment-specification)
+
+The recorded AI usage is worth **about $325** at published rates, with an estimated
+range of **$300–$355**. That includes about $285 for Codex model usage and $15–$70
+for image generation and edits. Actual charges depend on subscription coverage
+and any additional credits.
+[OpenAI rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)
+
+A comparable build **without AI**, starting with the same hardware and
+open-source firmware, is estimated at **1,100–1,950 person-hours** or **4–6 months
+for a small team**. At assumed U.S. contractor rates of $100–$145 per hour, that
+works out to roughly **$110,000–$280,000 in labor** for firmware, web and backend
+development, device testing, and comparable custom artwork.
+
+</details>
 
 ## Artwork and attribution
 
