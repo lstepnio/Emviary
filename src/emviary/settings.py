@@ -251,7 +251,11 @@ class Generation(Model):
 
 class Config(Model):
     schema_version: Literal[1] = 1
-    public_base_url: Literal["https://emviary.majjix.com"] = "https://emviary.majjix.com"
+    # Frames are provisioned with public_base_url + "/v1/image".
+    public_base_url: str = Field(
+        default="https://emviary.majjix.com",
+        pattern=r"^https://[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$",
+    )
     sites: list[Site] = Field(min_length=1)
     frame_defaults: FramePolicy = Field(default_factory=FramePolicy)
     render: Render = Field(default_factory=Render)

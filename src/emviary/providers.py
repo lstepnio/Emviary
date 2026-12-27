@@ -27,9 +27,10 @@ def distance_km(center, latitude, longitude):
 
 
 class Providers:
-    def __init__(self, store, client=None):
+    def __init__(self, store, client=None, user_agent="Emviary (https://emviary.majjix.com)"):
         self.store = store
         self.client = client
+        self.user_agent = user_agent  # NWS asks for a contact; name this deployment
 
     def _json(self, method, url, **kwargs):
         client = self.client or httpx.Client(
@@ -264,7 +265,7 @@ class Providers:
 
     def nws(self, site, local_date, now):
         headers = {
-            "User-Agent": "Emviary (https://emviary.majjix.com)",
+            "User-Agent": self.user_agent,
             "Accept": "application/geo+json",
         }
         point = self._json(

@@ -55,7 +55,9 @@ class Service:
             override = db.execute("SELECT value FROM config_overrides WHERE id=1").fetchone()
         if override:
             self.settings.config = Config.model_validate_json(override["value"])
-        self.providers = providers or Providers(self.store)
+        self.providers = providers or Providers(
+            self.store, user_agent=f"Emviary ({self.settings.config.public_base_url})"
+        )
         self.converter = converter or render.convert
         from .gift_mode import GiftMode
 
