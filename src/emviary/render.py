@@ -52,10 +52,16 @@ def season_for(month):
     return "autumn"
 
 
+FORMER_BIRD_NAMES = {
+    "accipiter cooperii": "astur cooperii",  # Cooper's Hawk
+    "dryobates villosus": "leuconotopicus villosus",  # Hairy Woodpecker
+}
+
+
 def _bird_name_key(name):
     key = name.casefold()
-    # BirdWeather returns the former genus for the same eBird species.
-    return "astur cooperii" if key == "accipiter cooperii" else key
+    # The library or BirdWeather still use former genera for these eBird species.
+    return FORMER_BIRD_NAMES.get(key, key)
 
 
 def choose_art(
